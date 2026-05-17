@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vessel Games | Catálogo Oficial Premium</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        :root {
+            --primary: #8a2be2; /* Morado neón gamer */
+            --bg-color: #07070a;
+            --card-bg: #12121a;
+            --text-light: #ffffff;
+            --text-dim: #a0a0b0;
+            --accent: #00ffcc; /* Teal gamer para acentos de precio */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-light); overflow-x: hidden; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(7, 7, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; }
+        .logo span { color: var(--primary); }
+        .menu { display: flex; gap: 15px; }
+        .menu a { color: var(--text-light); text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; transition: color 0.3s; }
+        .menu a:hover { color: var(--primary); }
+
+        /* --- PORTADA HERO (Con integración Parallax) --- */
+        .hero {
+            background-image: 
+                radial-gradient(circle at center, rgba(7,7,10,0.2) 0%, rgba(7,7,10,1) 80%), /* Vignette overlay */
+                url('https://i.imgur.com/VjjdVsd.jpg'); 
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed; /* Efecto Parallax agradable */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+        .hero-content { max-width: 650px; z-index: 2; margin-top: 60px; }
+        .badge { background: rgba(138, 43, 226, 0.2); color: #d4a5ff; padding: 6px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 20px; border: 1px solid var(--primary); }
+        .hero h1 { font-size: 3.8rem; font-weight: 900; line-height: 1.05; margin-bottom: 25px; text-transform: uppercase; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .hero h1 span { color: var(--primary); }
+        .hero p { color: var(--text-dim); font-size: 1.15rem; margin-bottom: 35px; line-height: 1.6; max-width: 500px; }
+        .btn { background-color: var(--primary); color: white; padding: 15px 35px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.3s; display: inline-block; box-shadow: 0 5px 20px rgba(138, 43, 226, 0.4); text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { background-color: #9d4edd; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6); }
+
+        /* --- MINI CARRUSEL (Incrustado en Hero) --- */
+        .mini-carousel-container { margin-top: 50px; width: 100%; overflow: hidden; position: relative; }
+        .mini-carousel-track { display: flex; gap: 15px; width: max-content; animation: scrollMini 30s linear infinite; }
+        .mini-card { background: rgba(18, 18, 26, 0.8); border: 1px solid rgba(138, 43, 226, 0.3); border-radius: 30px; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; color: #fff; white-space: nowrap; backdrop-filter: blur(5px); }
+        .mini-card span.c-accent { color: var(--accent); }
+        .mini-card span.c-primary { color: #d4a5ff; }
+        @keyframes scrollMini { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        .section-title { text-align: center; margin: 80px 0 40px 0; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; position: relative; padding-top: 40px; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background-color: var(--primary); margin: 15px auto 0 auto; border-radius: 2px; }
+        .gaming-title { color: var(--accent); }
+        .gaming-title::after { background-color: var(--accent); }
+
+        .services-section { padding: 0 5% 40px 5%; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; max-width: 1400px; margin: 0 auto; }
+        
+        .service-card { 
+            background-color: var(--card-bg); 
+            border-radius: 18px; 
+            overflow: hidden; 
+            text-decoration: none; 
+            color: white; 
+            transition: all 0.3s ease; 
+            border: 1px solid rgba(255,255,255,0.03); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3); border-color: var(--primary); }
+        .gaming-card:hover { box-shadow: 0 10px 30px rgba(0, 255, 204, 0.2); border-color: var(--accent); }
+
+        .img-container { position: relative; width: 100%; height: 190px; background-color: #1a1a26; overflow: hidden; }
+        .service-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: opacity 0.3s; }
+        .service-card:hover .service-img { opacity: 1; transform: scale(1.05); }
+
+        .service-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .service-info h3 { font-size: 1.2rem; margin-bottom: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .options-list { list-style: none; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px; line-height: 1.7; }
+        .options-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.05); padding: 5px 0; }
+        .options-list li span:last-child { color: #fff; font-weight: 700; }
+
+        .price-container { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .price-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; }
+        .price { font-weight: 900; color: #ffffff; font-size: 1.5rem; }
+        .gaming-card .price { color: var(--accent); }
+
+        /* --- RECOMENDACIONES --- */
+        #recomendaciones { background: linear-gradient(180deg, #07070a 0%, #0c0c12 100%); padding: 80px 5%; margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .review-form { max-width: 600px; margin: 0 auto 60px auto; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--primary); box-shadow: 0 10px 40px rgba(138, 43, 226, 0.2); }
+        .review-form h3 { margin-bottom: 25px; text-align: center; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; }
+        .review-form input, .review-form textarea { width: 100%; padding: 15px; margin-bottom: 18px; border-radius: 10px; border: 1px solid #2d2d3d; background: #07070a; color: white; font-size: 0.95rem; }
+        .review-form textarea { resize: none; }
+        .star-rating { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; font-size: 2.2rem; cursor: pointer; }
+        .star-rating span { color: #2d2d3d; transition: 0.2s; }
+        .star-rating span:hover, .star-rating span.active { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        .btn-post { width: 100%; padding: 18px; background: var(--primary); color: white; border: none; border-radius: 35px; font-weight: 700; cursor: pointer; font-size: 1rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-post:hover { background: #9d4edd; }
+        
+        .testimonials-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .testimonial-card { background: var(--card-bg); padding: 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        .stars-display { color: #ffd700; font-size: 1.3rem; margin-bottom: 18px; letter-spacing: 3px; }
+        .testimonial-card p { color: var(--text-dim); font-style: italic; margin-bottom: 20px; line-height: 1.7; font-size: 0.95rem; }
+        .customer-name { font-weight: 700; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 50px; color: var(--text-dim); font-size: 0.85rem; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); background-color: #050508; }
+        footer p { margin-bottom: 10px; }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .hero-content { max-width: 550px; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .hero { background-attachment: scroll; } /* Desactiva Parallax en móvil para mejor rendimiento */
+            nav { padding: 15px 20px; }
+            .menu { display: none; } /* Simplificado para móvil */
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .img-container { height: 140px; }
+            .service-info { padding: 15px; }
+            .service-info h3 { font-size: 1rem; }
+            .options-list li { font-size: 0.75rem; }
+            .price { font-size: 1.2rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-content { padding-top: 40px; }
+            .hero h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .img-container { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VESSEL<span>GAMES</span></div>
+        <div class="menu">
+            <a href="#perfiles">Streaming</a>
+            <a href="#cuentas">Cuentas</a>
+            <a href="#gaming">Gaming</a>
+            <a href="#recomendaciones">Reseñas</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="badge">VESSEL GAMES OFICIAL</div>
+            <h1>TU MUNDO DE <span>ENTRETENIMIENTO</span></h1>
+            <p>Consigue tus perfiles de streaming, licencias y monedas de juego al costo más bajo y con entrega inmediata.</p>
+            <a href="#gaming" class="btn">🛒 Ver Catálogo</a>
+
+            <div class="mini-carousel-container">
+                <div class="mini-carousel-track">
+                    <div class="mini-card">🎬 Netflix <span class="c-primary">$90</span></div>
+                    <div class="mini-card">🎮 Juegos Xbox <span class="c-accent">Cotizar</span></div>
+                    <div class="mini-card">💎 Diamantes Free Fire <span class="c-accent">Vía ID</span></div>
+                    <div class="mini-card">🍿 MAX <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🔫 Codpoints de Warzone <span class="c-accent">$195</span></div>
+                    <div class="mini-card">📺 Telelatino <span class="c-primary">$120</span></div>
+                    <div class="mini-card">🎨 Canva Pro <span class="c-primary">$60</span></div>
+                    <div class="mini-card">📺 Disney+ <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🎬 Netflix <span class="c-primary">$90</span></div>
+                    <div class="mini-card">🎮 Juegos Xbox <span class="c-accent">Cotizar</span></div>
+                    <div class="mini-card">💎 Diamantes Free Fire <span class="c-accent">Vía ID</span></div>
+                    <div class="mini-card">🍿 MAX <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🔫 Codpoints de Warzone <span class="c-accent">$195</span></div>
+                    <div class="mini-card">📺 Telelatino <span class="c-primary">$120</span></div>
+                    <div class="mini-card">🎨 Canva Pro <span class="c-primary">$60</span></div>
+                    <div class="mini-card">📺 Disney+ <span class="c-primary">$50</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="gaming" class="section-title gaming-title">Gaming &amp; Monedas</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20gustaría%20cotizar%20diamantes%20de%20Free%20Fire%20por%20ID" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?w=800&amp;q=80" alt="Free Fire Diamantes" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Diamantes Free Fire</h3>
+                    <ul class="options-list"><li><span>Recarga Vía ID</span> <span>100% Seguro</span></li><li><span>Cualquier cantidad</span> <span>Disponible</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">Cotizar</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20gustaría%20cotizar%20un%20juego%20de%20Xbox" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=800&amp;q=80" alt="Xbox Juegos" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Juegos de Xbox</h3>
+                    <ul class="options-list"><li><span>Cualquier título digital</span> <span>Sujeto a región</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">Cotizar</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20comprar%202400%20Codpoints%20por%20$195" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?w=800&amp;q=80" alt="Codpoints" class="service-img"></div>
+                <div class="service-info">
+                    <h3>2400 Codpoints</h3>
+                    <ul class="options-list"><li><span>Call of Duty</span> <span>Entrega directa</span></li><li><span>Región Global</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$195 MXN</div></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <h2 id="perfiles" class="section-title">Pases por Perfil (Streaming)</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Netflix" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=800&amp;q=80" alt="Netflix Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Netflix</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$90</span></li><li><span>2 Meses</span> <span>$170</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$90 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Disney" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=800&amp;q=80" alt="Disney Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Disney+</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$135</span></li><li><span>6 Meses</span> <span>$260</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Max" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&amp;q=80" alt="MAX Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>MAX</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$125</span></li><li><span>6 Meses</span> <span>$240</span></li><li><span>12 Meses</span> <span>$450</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Crunchyroll%20Perfil" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&amp;q=80" alt="Crunchyroll Fijo" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Crunchyroll Fijo</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$60</span></li><li><span>3 Meses</span> <span>$150</span></li><li><span>6 Meses</span> <span>$275</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$60 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Crunchyroll%20Renovable" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=800&amp;q=80" alt="Crunchyroll Renovable" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Crunchyroll Renovable</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$75</span></li><li><span>3 Meses</span> <span>$170</span></li><li><span>6 Meses</span> <span>$315</span></li><li><span>12 Meses</span> <span>$590</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$75 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Vix+" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1518672520633-8fc6b567b5e4?w=800&amp;q=80" alt="VIX+ Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>VIX+</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$115</span></li><li><span>6 Meses</span> <span>$200</span></li><li><span>12 Meses</span> <span>$350</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Prime%20Video" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1586899028174-e7098604235b?w=800&amp;q=80" alt="Prime Video Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Prime Video</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>2 Meses</span> <span>$80</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Universal+" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=800&amp;q=80" alt="Universal Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Universal+</h3>
+                    <ul class="options-list"><li><span>Cuenta Completa</span> <span>1 Mes</span></li><li><span>Región Global</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$100 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Viki%20Rakuten%20Perfil" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1580477659142-b0241db8fb1f?w=800&amp;q=80" alt="Viki Rakuten Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Viki Rakuten</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$90</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Paramount" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1440407876336-62333a6f010f?w=800&amp;q=80" alt="Paramount Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Paramount</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$115</span></li><li><span>6 Meses</span> <span>$200</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Apple%20TV%20+%20MLS" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=800&amp;q=80" alt="Apple TV MLS" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Apple TV + MLS</h3>
+                    <ul class="options-list"><li><span>Paquete</span> <span>1 Mes</span></li><li><span>Fútbol Incluido</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$85 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Telelatino" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1593784991095-a205029471b6?w=800&amp;q=80" alt="Telelatino Standard" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Telelatino</h3>
+                    <ul class="options-list"><li><span>Standard</span> <span>1 Mes</span></li><li><span>TV en Vivo</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$120 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Fox%20One" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1560169897-bb00d8990b08?w=800&amp;q=80" alt="Fox One" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Fox One</h3>
+                    <ul class="options-list"><li><span>Cuenta Completa</span> <span>1 Mes</span></li><li><span>Estrenos</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$105 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Deezer%20Familia" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1520454972579-269a84490807?w=800&amp;q=80" alt="Deezer Familia" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Deezer Familia</h3>
+                    <ul class="options-list"><li><span>Cuenta Nueva</span> <span>1 Mes</span></li><li><span>Música Hi-Fi</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$100 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Deezer%20Premium" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&amp;q=80" alt="Deezer Premium" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Deezer Premium</h3>
+                    <ul class="options-list"><li><span>Nueva o Renovación</span> <span>1 Mes</span></li><li><span>Sin Anuncios</span> <span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$55 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20NBA" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800&amp;q=80" alt="NBA Perfil" class="service-img"></div>
+                <div class="service-info">
+                    <h3>NBA Pass</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$40</span></li><li><span>2 Meses</span> <span>$70</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$40 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Gaia" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&amp;q=80" alt="Gaia" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Gaia</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$35</span></li><li><span>3 Meses</span> <span>$85</span></li><li><span>6 Meses</span> <span>$140</span></li><li><span>12 Meses</span> <span>$235</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$35 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Pornhub" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1510832198440-a52376950479?w=800&amp;q=80" alt="Pornhub" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Porn-Hub</h3>
+                    <ul class="options-list"><li><span>4 Meses</span> <span>$70</span></li><li><span>8 Meses</span> <span>$100</span></li><li><span>12 Meses</span> <span>$120</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$70 MXN</div></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <h2 id="cuentas" class="section-title">Cuentas Nuevas &amp; Renovaciones (Completas)</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20quiero%20cuenta%20nueva%20de%20Netflix%20por%20$245" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800&amp;q=80" alt="Netflix Nueva" class="service-img"></div>
+                <div class="service-info"><h3>Netflix Nueva</h3><div class="price-container"><span class="price-label">Completa</span><div class="price">$245 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20quiero%20cuenta%20nueva%20de%20Vix%20por%20$90" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1518672520633-8fc6b567b5e4?w=800&amp;q=80" alt="VIX Nueva" class="service-img"></div>
+                <div class="service-info"><h3>VIX Nueva</h3><div class="price-container"><span class="price-label">Completa</span><div class="price">$90 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20quiero%20cuenta%20nueva%20de%20Disney%20con%20ESPN%20por%20$170" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800&amp;q=80" alt="Disney ESPN" class="service-img"></div>
+                <div class="service-info"><h3>Disney + ESPN</h3><div class="price-container"><span class="price-label">Completa</span><div class="price">$170 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20quiero%20cuenta%20nueva%20de%20Max%20Platino%20por%20$100" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&amp;q=80" alt="Max Platino" class="service-img"></div>
+                <div class="service-info"><h3>MAX Platino</h3><div class="price-container"><span class="price-label">Completa</span><div class="price">$100 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20quiero%20cuenta%20nueva%20de%20Viki%20Rakuten" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1580477659142-b0241db8fb1f?w=800&amp;q=80" alt="Viki Nueva" class="service-img"></div>
+                <div class="service-info"><h3>Viki Rakuten</h3><div class="price-container"><span class="price-label">Completa</span><div class="price">$70 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Crunchyroll%20Renovación" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&amp;q=80" alt="Crunchyroll Renovación" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Crunchyroll</h3>
+                    <ul class="options-list"><li><span>Renovación</span> <span>1 Mes - $130</span></li><li><span>Renovación</span> <span>12 Meses - $1120</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$130 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20YouTube%20Premium" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&amp;q=80" alt="YouTube Premium" class="service-img"></div>
+                <div class="service-info">
+                    <h3>YouTube Premium</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>Invitación - $65</span></li><li><span>3 Meses</span> <span>Cuenta Nueva - $160</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$65 MXN</div></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <h2 id="edicion" class="section-title">Edición, Trabajo &amp; Más</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Canva%20Pro" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&amp;q=80" alt="Canva Pro" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Canva Pro</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>Promocional - $60</span></li><li><span>1 Mes Regular</span> <span>Invitación - $65</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$60 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20CapCut%20Pro" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&amp;q=80" alt="CapCut Pro" class="service-img"></div>
+                <div class="service-info"><h3>CapCut Pro</h3><div class="price-container"><span class="price-label">Precio</span><div class="price">$65 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Adobe%20Creative%20Cloud" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&amp;q=80" alt="Adobe CC" class="service-img"></div>
+                <div class="service-info"><h3>Adobe Creative Cloud</h3><div class="price-container"><span class="price-label">Membresía</span><div class="price">$450 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Duolingo" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&amp;q=80" alt="Duolingo" class="service-img"></div>
+                <div class="service-info"><h3>Duolingo Plus</h3><div class="price-container"><span class="price-label">Precio</span><div class="price">$60 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Express%20VPN" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=800&amp;q=80" alt="Express VPN" class="service-img"></div>
+                <div class="service-info"><h3>Express VPN</h3><div class="price-container"><span class="price-label">Precio</span><div class="price">$65 MXN</div></div></div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Nord%20VPN" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1614062848653-90d565860b37?w=800&amp;q=80" alt="Nord VPN" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Nord VPN</h3>
+                    <ul class="options-list"><li><span>Acceso Seguro</span> <span>3 Meses</span></li><li><span>Seguro</span></li></ul>
+                    <div class="price-container"><span class="price-label">Precio</span><div class="price">$100 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Elevenlabs%20Creator" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?w=800&amp;q=80" alt="Elevenlabs" class="service-img"></div>
+                <div class="service-info"><h3>Elevenlabs Creator</h3><div class="price-container"><span class="price-label">1 Mes</span><div class="price">$225 MXN</div></div></div>
+            </a>
+
+        </div>
+    </div>
+
+    <div id="recomendaciones">
+        <h2 class="section-title">Recomendaciones</h2>
+        
+        <div class="review-form">
+            <h3>Deja tu Recomendación</h3>
+            <input type="text" id="rev-name" placeholder="Tu Nombre">
+            <textarea id="rev-msg" rows="3" placeholder="¿Qué te pareció nuestro servicio?"></textarea>
+            <div class="star-rating" id="stars">
+                <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5" class="active">★</span>
+            </div>
+            <button class="btn-post" onclick="postReview()">Publicar Reseña</button>
+        </div>
+
+        <div class="testimonials-container" id="testimonials-list">
+            <div class="testimonial-card">
+                <div class="stars-display">★★★★★</div>
+                <p>"Entrega súper rápida. Compré una cuenta de Netflix y me pasaron los accesos al instante. 100% recomendados."</p>
+                <div class="customer-name">- Alejandro G.</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars-display">★★★★★</div>
+                <p>"Los mejores precios para diamantes y Codpoints. Siempre compro mis recargas aquí y nunca fallan, trato excelente."</p>
+                <div class="customer-name">- Roberto M.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Vessel Games. Envíos inmediatos vía WhatsApp.</p>
+        <p style="opacity: 0.5; font-size: 0.8rem;">Aceptamos Criptomonedas (LTC/USDT) o transferencia.</p>
+    </footer>
+
+    <script>
+        // Lógica de Estrellas interactiva
+        let selectedStars = 5;
+        const starSpans = document.querySelectorAll('#stars span');
+        starSpans.forEach(s => {
+            s.onclick = () => {
+                selectedStars = s.getAttribute('data-v');
+                starSpans.forEach(st => {
+                    st.classList.toggle('active', st.getAttribute('data-v') <= selectedStars);
+                });
+            };
+        });
+
+        // Lógica de Publicar Reseña
+        function postReview() {
+            const name = document.getElementById('rev-name').value;
+            const msg = document.getElementById('rev-msg').value;
+            
+            if(!name || !msg) {
+                alert("Por favor llena tu nombre y tu comentario.");
+                return;
+            }
+
+            // Añadir visualmente a la lista instantánea
+            const list = document.getElementById('testimonials-list');
+            const card = document.createElement('div');
+            card.className = 'testimonial-card';
+            let starsHtml = '';
+            for(let i=0; i<5; i++) starsHtml += i < selectedStars ? '★' : '☆';
+            
+            card.innerHTML = `<div class="stars-display">${starsHtml}</div><p>"${msg}"</p><div class="customer-name">- ${name}</div>`;
+            list.prepend(card);
+
+            // Enviar a WhatsApp del dueño
+            const waText = encodeURIComponent(`⭐ NUEVA RESEÑA ⭐\nNombre: ${name}\nCalificación: ${selectedStars} estrellas\nMensaje: ${msg}`);
+            window.open(`https://wa.me/526611078412?text=${waText}`);
+
+            // Limpiar formulario
+            document.getElementById('rev-name').value = '';
+            document.getElementById('rev-msg').value = '';
+        }
+    </script>
+</body>
+</html>
